@@ -1,0 +1,409 @@
+# ==============================================================================
+# KingdomNameTags - Inventory GUI Configuration (gui.yml)
+# ==============================================================================
+# Every menu supports:
+#   title, size (multiple of 9, 9-54), filler item, dynamic content slots,
+#   previous/next page buttons, and fully custom static buttons.
+#
+# Supported click actions:
+#   OPEN_MAIN, OPEN_NAMETAGS, OPEN_RANKS, OPEN_ANIMATIONS, OPEN_PREVIEW,
+#   OPEN_SETTINGS, OPEN_ADMIN, CLOSE, PREV_PAGE, NEXT_PAGE,
+#   TOGGLE_OWN, TOGGLE_OTHERS, TOGGLE_BELOWNAME, CLEAR_NAMETAG,
+#   ADMIN_RELOAD, ADMIN_TOGGLE_DEBUG, ADMIN_VALIDATE,
+#   PREVIEW:<nametag_id>, EQUIP:<nametag_id>, COMMAND:<cmd>, CONSOLE:<cmd>
+# ==============================================================================
+
+menus:
+  main:
+    title: "<gradient:#10b981:#34d399><bold>KingdomNameTags</bold></gradient> <dark_gray>· Menu</dark_gray>"
+    size: 45
+    permission: "kingdomnametags.use"
+    open-sound: "gui-open"
+    filler:
+      enabled: true
+      material: "GRAY_STAINED_GLASS_PANE"
+      name: " "
+      lore: []
+      custom-model-data: 0
+    items:
+      nametags:
+        slot: 11
+        material: "NAME_TAG"
+        name: "<#34d399><bold>All Nametags</bold></#34d399>"
+        lore:
+          - "<gray>Browse and equip unlocked</gray>"
+          - "<gray>custom nametags.</gray>"
+          - ""
+          - "<yellow>Click to open</yellow>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.use"
+        actions:
+          - "OPEN_NAMETAGS"
+      ranks:
+        slot: 13
+        material: "GOLDEN_CROWN"
+        fallback-material: "GOLDEN_HELMET"
+        name: "<#fbbf24><bold>Rank Nametags</bold></#fbbf24>"
+        lore:
+          - "<gray>View rank and staff tags</gray>"
+          - "<gray>with priority order.</gray>"
+          - ""
+          - "<yellow>Click to open</yellow>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.use"
+        actions:
+          - "OPEN_RANKS"
+      animations:
+        slot: 15
+        material: "NETHER_STAR"
+        name: "<#38bdf8><bold>Animations</bold></#38bdf8>"
+        lore:
+          - "<gray>Select gradient, wave, pulse,</gray>"
+          - "<gray>and rainbow animation presets.</gray>"
+          - ""
+          - "<yellow>Click to open</yellow>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.use"
+        actions:
+          - "OPEN_ANIMATIONS"
+      preview:
+        slot: 29
+        material: "ENDER_EYE"
+        name: "<#c084fc><bold>Preview Active Tag</bold></#c084fc>"
+        lore:
+          - "<gray>Inspect your current nametag</gray>"
+          - "<gray>and below-name displays.</gray>"
+          - ""
+          - "<yellow>Click to preview</yellow>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.preview"
+        actions:
+          - "OPEN_PREVIEW"
+      settings:
+        slot: 31
+        material: "COMPARATOR"
+        name: "<#f8fafc><bold>Player Settings</bold></#f8fafc>"
+        lore:
+          - "<gray>Toggle your own nametag,</gray>"
+          - "<gray>others' tags, and below-name lines.</gray>"
+          - ""
+          - "<yellow>Click to configure</yellow>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.toggle"
+        actions:
+          - "OPEN_SETTINGS"
+      admin:
+        slot: 33
+        material: "COMMAND_BLOCK"
+        name: "<#ef4444><bold>Admin Management</bold></#ef4444>"
+        lore:
+          - "<gray>Reload configs, validate YAML,</gray>"
+          - "<gray>and toggle debug logging.</gray>"
+          - ""
+          - "<red>Requires admin permission</red>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.admin"
+        actions:
+          - "OPEN_ADMIN"
+      close:
+        slot: 40
+        material: "BARRIER"
+        name: "<#ef4444>Close Menu</#ef4444>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-close"
+        permission: ""
+        actions:
+          - "CLOSE"
+
+  nametags:
+    title: "<#10b981><bold>Nametag Selection</bold></#10b981> <dark_gray>· Page %page%</dark_gray>"
+    size: 54
+    permission: "kingdomnametags.use"
+    open-sound: "gui-open"
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    filler:
+      enabled: true
+      material: "BLACK_STAINED_GLASS_PANE"
+      name: " "
+      lore: []
+      custom-model-data: 0
+    pagination:
+      previous:
+        slot: 45
+        material: "ARROW"
+        name: "<#94a3b8>Previous Page</#94a3b8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-page"
+      next:
+        slot: 53
+        material: "ARROW"
+        name: "<#34d399>Next Page</#34d399>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-page"
+    items:
+      back:
+        slot: 48
+        material: "OAK_DOOR"
+        name: "<#94a3b8>Back to Menu</#94a3b8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: ""
+        actions:
+          - "OPEN_MAIN"
+      clear:
+        slot: 50
+        material: "MILK_BUCKET"
+        name: "<#fbbf24>Reset to Default</#fbbf24>"
+        lore:
+          - "<gray>Remove your custom selection.</gray>"
+        custom-model-data: 0
+        sound: "nametag-remove"
+        permission: "kingdomnametags.remove"
+        actions:
+          - "CLEAR_NAMETAG"
+
+  ranks:
+    title: "<#fbbf24><bold>Rank Nametags</bold></#fbbf24> <dark_gray>· Page %page%</dark_gray>"
+    size: 54
+    permission: "kingdomnametags.use"
+    open-sound: "gui-open"
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+    filler:
+      enabled: true
+      material: "GRAY_STAINED_GLASS_PANE"
+      name: " "
+      lore: []
+      custom-model-data: 0
+    pagination:
+      previous:
+        slot: 45
+        material: "ARROW"
+        name: "<#94a3b8>Previous Page</#94a3b8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-page"
+      next:
+        slot: 53
+        material: "ARROW"
+        name: "<#fbbf24>Next Page</#fbbf24>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-page"
+    items:
+      back:
+        slot: 49
+        material: "OAK_DOOR"
+        name: "<#94a3b8>Back to Menu</#94a3b8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: ""
+        actions:
+          - "OPEN_MAIN"
+
+  animations:
+    title: "<#38bdf8><bold>Animations</bold></#38bdf8> <dark_gray>· Page %page%</dark_gray>"
+    size: 54
+    permission: "kingdomnametags.use"
+    open-sound: "gui-open"
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+    filler:
+      enabled: true
+      material: "GRAY_STAINED_GLASS_PANE"
+      name: " "
+      lore: []
+      custom-model-data: 0
+    pagination:
+      previous:
+        slot: 45
+        material: "ARROW"
+        name: "<#94a3b8>Previous Page</#94a3b8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-page"
+      next:
+        slot: 53
+        material: "ARROW"
+        name: "<#38bdf8>Next Page</#38bdf8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-page"
+    items:
+      back:
+        slot: 49
+        material: "OAK_DOOR"
+        name: "<#94a3b8>Back to Menu</#94a3b8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: ""
+        actions:
+          - "OPEN_MAIN"
+
+  preview:
+    title: "<#c084fc><bold>Nametag Preview</bold></#c084fc>"
+    size: 27
+    permission: "kingdomnametags.preview"
+    open-sound: "preview-start"
+    filler:
+      enabled: true
+      material: "GRAY_STAINED_GLASS_PANE"
+      name: " "
+      lore: []
+      custom-model-data: 0
+    items:
+      preview_card:
+        slot: 13
+        material: "PLAYER_HEAD"
+        name: "%active_preview%"
+        lore:
+          - "<gray>Active Tag:</gray> <white>%active_tag%</white>"
+          - "<gray>Source:</gray> <white>%active_source%</white>"
+          - "<gray>Animation:</gray> <white>%active_animation%</white>"
+          - ""
+          - "<yellow>Click to trigger floating preview</yellow>"
+        custom-model-data: 0
+        sound: "preview-start"
+        permission: "kingdomnametags.preview"
+        actions:
+          - "PREVIEW:%active_tag%"
+      back:
+        slot: 22
+        material: "OAK_DOOR"
+        name: "<#94a3b8>Back to Menu</#94a3b8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: ""
+        actions:
+          - "OPEN_MAIN"
+
+  settings:
+    title: "<#f8fafc><bold>Player Settings</bold></#f8fafc>"
+    size: 27
+    permission: "kingdomnametags.toggle"
+    open-sound: "gui-open"
+    filler:
+      enabled: true
+      material: "GRAY_STAINED_GLASS_PANE"
+      name: " "
+      lore: []
+      custom-model-data: 0
+    items:
+      toggle_own:
+        slot: 11
+        material: "LIME_DYE"
+        name: "<#34d399>Own Nametag Visibility</#34d399>"
+        lore:
+          - "<gray>Current:</gray> <white>%own_visible%</white>"
+          - ""
+          - "<yellow>Click to toggle</yellow>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.toggle"
+        actions:
+          - "TOGGLE_OWN"
+      toggle_others:
+        slot: 13
+        material: "ENDER_PEARL"
+        name: "<#38bdf8>Others' Nametags</#38bdf8>"
+        lore:
+          - "<gray>Current:</gray> <white>%others_visible%</white>"
+          - ""
+          - "<yellow>Click to toggle</yellow>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.toggle"
+        actions:
+          - "TOGGLE_OTHERS"
+      toggle_belowname:
+        slot: 15
+        material: "HEART_OF_THE_SEA"
+        name: "<#fbbf24>Below-Name Displays</#fbbf24>"
+        lore:
+          - "<gray>Current:</gray> <white>%belowname_visible%</white>"
+          - ""
+          - "<yellow>Click to toggle</yellow>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.toggle"
+        actions:
+          - "TOGGLE_BELOWNAME"
+      back:
+        slot: 22
+        material: "OAK_DOOR"
+        name: "<#94a3b8>Back to Menu</#94a3b8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: ""
+        actions:
+          - "OPEN_MAIN"
+
+  admin:
+    title: "<#ef4444><bold>Admin Management</bold></#ef4444>"
+    size: 27
+    permission: "kingdomnametags.admin"
+    open-sound: "gui-open"
+    filler:
+      enabled: true
+      material: "BLACK_STAINED_GLASS_PANE"
+      name: " "
+      lore: []
+      custom-model-data: 0
+    items:
+      reload:
+        slot: 11
+        material: "REDSTONE_TORCH"
+        name: "<#34d399><bold>Reload Configs</bold></#34d399>"
+        lore:
+          - "<gray>Safely reload all 11 YAML</gray>"
+          - "<gray>configuration files.</gray>"
+        custom-model-data: 0
+        sound: "reload"
+        permission: "kingdomnametags.reload"
+        actions:
+          - "ADMIN_RELOAD"
+      validate:
+        slot: 13
+        material: "SPYGLASS"
+        name: "<#38bdf8><bold>Validate Configs</bold></#38bdf8>"
+        lore:
+          - "<gray>Check for missing keys, invalid</gray>"
+          - "<gray>materials, or bad animations.</gray>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.admin"
+        actions:
+          - "ADMIN_VALIDATE"
+      debug:
+        slot: 15
+        material: "BOOK"
+        name: "<#fbbf24><bold>Toggle Debug Mode</bold></#fbbf24>"
+        lore:
+          - "<gray>Current:</gray> <white>%debug_mode%</white>"
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: "kingdomnametags.debug"
+        actions:
+          - "ADMIN_TOGGLE_DEBUG"
+      back:
+        slot: 22
+        material: "OAK_DOOR"
+        name: "<#94a3b8>Back to Menu</#94a3b8>"
+        lore: []
+        custom-model-data: 0
+        sound: "gui-click"
+        permission: ""
+        actions:
+          - "OPEN_MAIN"

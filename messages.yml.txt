@@ -1,0 +1,97 @@
+# ==============================================================================
+# KingdomNameTags - Messages Configuration (messages.yml)
+# ==============================================================================
+# Supports MiniMessage formatting, HEX colors (<#RRGGBB>), gradients, and
+# legacy codes (&a, &l, &#RRGGBB). Set any message to "" to suppress it.
+# ==============================================================================
+
+prefix: "<gradient:#10b981:#34d399><bold>KingdomNameTags</bold></gradient> <dark_gray>»</dark_gray> "
+
+general:
+  players-only: "<red>This command can only be executed by a player.</red>"
+  no-permission: "<red>You do not have permission to do that.</red> <gray>(%permission%)</gray>"
+  plugin-disabled: "<red>The nametag system is currently disabled.</red>"
+  world-disabled: "<yellow>Nametags are disabled in world <white>%world%</white>.</yellow>"
+  player-not-found: "<red>Player <white>%player%</white> is not online.</red>"
+  nametag-not-found: "<red>Nametag <white>%nametag%</white> does not exist.</red>"
+  animation-not-found: "<red>Animation <white>%animation%</white> does not exist.</red>"
+  cooldown: "<yellow>Please wait <white>%seconds%s</white> before using this command again.</yellow>"
+  invalid-usage: "<yellow>Usage:</yellow> <white>%usage%</white>"
+  error-occurred: "<red>An error occurred while executing that action: <white>%error%</white></red>"
+
+commands:
+  list-header: "<gradient:#10b981:#f59e0b><bold>Available Nametags</bold></gradient> <gray>(%count%)</gray>"
+  list-entry: "<dark_gray>▪</dark_gray> <white>%id%</white> <gray>(Priority: %priority%)</gray> %preview% <gray>[%status%]</gray>"
+  list-empty: "<gray>No nametags are currently loaded.</gray>"
+  list-status-unlocked: "<green>Unlocked</green>"
+  list-status-locked: "<red>Locked</red>"
+  list-status-active: "<gold>Active</gold>"
+
+  set-success: "<green>Equipped nametag <white>%nametag%</white>.</green>"
+  set-other-success: "<green>Set <white>%player%</white>'s nametag to <white>%nametag%</white>.</green>"
+  set-locked: "<red>You have not unlocked the <white>%nametag%</white> nametag.</red>"
+
+  remove-success: "<yellow>Removed your custom nametag. Reverted to default.</yellow>"
+  remove-other-success: "<yellow>Removed <white>%player%</white>'s custom nametag.</yellow>"
+
+  preview-started: "<aqua>Previewing <white>%nametag%</white> for <white>%seconds%s</white> in your action bar and above your head.</aqua>"
+  preview-actionbar: "<gray>Preview:</gray> %preview%"
+  preview-ended: "<gray>Nametag preview ended.</gray>"
+
+  give-success: "<green>Granted nametag <white>%nametag%</white> to <white>%player%</white>.</green>"
+  give-received: "<green>You unlocked the <white>%nametag%</white> nametag!</green>"
+  give-already-owned: "<yellow><white>%player%</white> already owns <white>%nametag%</white>.</yellow>"
+
+  clear-success: "<green>Cleared all KingdomNameTags overrides and unlocks for <white>%player%</white>.</green>"
+  clear-target: "<yellow>An administrator cleared your KingdomNameTags settings.</yellow>"
+
+  toggle-enabled: "<green>Your nametag display is now <bold>visible</bold>.</green>"
+  toggle-disabled: "<yellow>Your nametag display is now <bold>hidden</bold>.</yellow>"
+  toggle-others-enabled: "<green>Other players' nametags are now <bold>visible</bold> to you.</green>"
+  toggle-others-disabled: "<yellow>Other players' nametags are now <bold>hidden</bold> from you.</yellow>"
+  toggle-belowname-enabled: "<green>Below-name displays are now <bold>visible</bold> to you.</green>"
+  toggle-belowname-disabled: "<yellow>Below-name displays are now <bold>hidden</bold> from you.</yellow>"
+
+  reload-success: "<green>Reloaded all configurations in <white>%time%ms</white>. Nametags: <white>%nametags%</white>, Animations: <white>%animations%</white>, Displays: <white>%displays%</white>.</green>"
+  reload-warnings: "<yellow>Reload completed with <white>%count%</white> validation warning(s). Check console for details.</yellow>"
+  reload-failed: "<red>Configuration reload failed: <white>%error%</white></red>"
+
+  admin-help:
+    - "<gradient:#10b981:#34d399><bold>KingdomNameTags Admin Commands</bold></gradient>"
+    - "<dark_gray>▪</dark_gray> <white>/nametag admin gui</white> <gray>- Open admin management menu</gray>"
+    - "<dark_gray>▪</dark_gray> <white>/nametag admin debug <on|off></white> <gray>- Toggle verbose logging</gray>"
+    - "<dark_gray>▪</dark_gray> <white>/nametag admin validate</white> <gray>- Validate all YAML files</gray>"
+    - "<dark_gray>▪</dark_gray> <white>/nametag admin info <player></white> <gray>- Inspect player nametag state</gray>"
+    - "<dark_gray>▪</dark_gray> <white>/nametag admin anim <player> <id|none></white> <gray>- Override player animation</gray>"
+    - "<dark_gray>▪</dark_gray> <white>/nametag admin version</white> <gray>- Show server & integration details</gray>"
+  admin-debug-on: "<green>Debug mode <bold>enabled</bold>.</green>"
+  admin-debug-off: "<yellow>Debug mode <bold>disabled</bold>.</yellow>"
+  admin-validate-ok: "<green>All configuration files passed validation with 0 warnings.</green>"
+  admin-validate-warnings: "<yellow>Validation found <white>%count%</white> warning(s):</yellow>"
+  admin-validate-entry: "<dark_gray>-</dark_gray> <gold>%warning%</gold>"
+  admin-anim-set: "<green>Set <white>%player%</white>'s animation override to <white>%animation%</white>.</green>"
+  admin-info-lines:
+    - "<gradient:#10b981:#f59e0b><bold>Inspecting %player%</bold></gradient>"
+    - "<gray>Active Nametag:</gray> <white>%nametag%</white> <gray>(Source: %source%)</gray>"
+    - "<gray>Animation Override:</gray> <white>%animation%</white>"
+    - "<gray>Own Tag Visible:</gray> <white>%own_visible%</white> <gray>| Others Visible:</gray> <white>%others_visible%</white>"
+    - "<gray>Below-Name Visible:</gray> <white>%belowname_visible%</white>"
+    - "<gray>Unlocked Count:</gray> <white>%unlocked_count%</white>"
+  admin-version-lines:
+    - "<gradient:#10b981:#34d399><bold>KingdomNameTags v%version%</bold></gradient>"
+    - "<gray>Server:</gray> <white>%server%</white>"
+    - "<gray>Render Mode:</gray> <white>%render_mode%</white>"
+    - "<gray>Integrations:</gray> <white>LuckPerms=%lp% · PlaceholderAPI=%papi% · Vault=%vault%</white>"
+
+help:
+  - "<gradient:#10b981:#34d399><bold>KingdomNameTags Commands</bold></gradient>"
+  - "<dark_gray>▪</dark_gray> <white>/nametags</white> <gray>- Open the main GUI menu</gray>"
+  - "<dark_gray>▪</dark_gray> <white>/nametag list</white> <gray>- View available nametags</gray>"
+  - "<dark_gray>▪</dark_gray> <white>/nametag set <id> [player]</white> <gray>- Equip a nametag</gray>"
+  - "<dark_gray>▪</dark_gray> <white>/nametag remove [player]</white> <gray>- Remove active nametag</gray>"
+  - "<dark_gray>▪</dark_gray> <white>/nametag preview <id></white> <gray>- Preview a nametag</gray>"
+  - "<dark_gray>▪</dark_gray> <white>/nametag toggle [self|others|belowname]</white> <gray>- Toggle visibility</gray>"
+  - "<dark_gray>▪</dark_gray> <white>/nametag give <player> <id></white> <gray>- Unlock a nametag</gray>"
+  - "<dark_gray>▪</dark_gray> <white>/nametag clear <player></white> <gray>- Clear player data</gray>"
+  - "<dark_gray>▪</dark_gray> <white>/nametag reload</white> <gray>- Reload YAML configs</gray>"
+  - "<dark_gray>▪</dark_gray> <white>/nametag admin</white> <gray>- Administrative tools</gray>"

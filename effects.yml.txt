@@ -1,0 +1,55 @@
+# ==============================================================================
+# KingdomNameTags - Visual Effects Configuration (effects.yml)
+# ==============================================================================
+# Particle bursts triggered on nametag equip, unlock, preview, and clear events.
+# Set enabled: false globally or per-effect to disable.
+# ==============================================================================
+
+enabled: true
+
+effects:
+  nametag-equip:
+    enabled: true
+    particle: "HAPPY_VILLAGER"
+    count: 14
+    offset-x: 0.45
+    offset-y: 0.6
+    offset-z: 0.45
+    speed: 0.05
+    y-addition: 1.0
+  nametag-unlock:
+    enabled: true
+    particle: "TOTEM_OF_UNDYING"
+    count: 24
+    offset-x: 0.6
+    offset-y: 0.8
+    offset-z: 0.6
+    speed: 0.12
+    y-addition: 1.2
+  preview-start:
+    enabled: true
+    particle: "END_ROD"
+    count: 10
+    offset-x: 0.35
+    offset-y: 0.4
+    offset-z: 0.35
+    speed: 0.03
+    y-addition: 2.1
+  nametag-remove:
+    enabled: true
+    particle: "CLOUD"
+    count: 8
+    offset-x: 0.3
+    offset-y: 0.4
+    offset-z: 0.3
+    speed: 0.02
+    y-addition: 1.0
+  clear-data:
+    enabled: true
+    particle: "SMOKE"
+    count: 12
+    offset-x: 0.4
+    offset-y: 0.5
+    offset-z: 0.4
+    speed: 0.04
+    y-addition: 1.0

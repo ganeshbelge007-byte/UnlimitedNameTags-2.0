@@ -1,0 +1,28 @@
+# ==============================================================================
+# KingdomNameTags - Database Configuration (database.yml)
+# ==============================================================================
+# Supported storage backends:
+#   YAML   - Zero setup, stores player settings in plugins/KingdomNameTags/players/
+#   SQLITE - Recommended for single Paper servers (plugins/KingdomNameTags/data.db)
+#   MYSQL  - Recommended for multi-server proxy networks
+# ==============================================================================
+
+type: "SQLITE"
+
+yaml:
+  # Directory relative to plugin data folder.
+  folder: "players"
+
+sqlite:
+  # SQLite database file relative to plugin data folder.
+  file: "kingdomnametags.db"
+
+mysql:
+  host: "127.0.0.1"
+  port: 3306
+  database: "kingdomnametags"
+  username: "root"
+  password: "change_me"
+  use-ssl: false
+  table-prefix: "knt_"
+  connection-timeout-ms: 10000

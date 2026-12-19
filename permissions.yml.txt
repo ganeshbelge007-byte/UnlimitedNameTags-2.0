@@ -1,0 +1,39 @@
+# ==============================================================================
+# KingdomNameTags - Permissions Configuration (permissions.yml)
+# ==============================================================================
+# Every command, GUI action, nametag, and animation permission node is mapped here.
+# Changing a value updates the plugin's runtime checks without recompiling.
+# ==============================================================================
+
+base:
+  use: "kingdomnametags.use"
+  admin: "kingdomnametags.admin"
+  reload: "kingdomnametags.reload"
+  debug: "kingdomnametags.debug"
+  bypass-cooldown: "kingdomnametags.bypass.cooldown"
+
+commands:
+  gui: "kingdomnametags.use"
+  list: "kingdomnametags.list"
+  set: "kingdomnametags.set"
+  set-others: "kingdomnametags.set.others"
+  remove: "kingdomnametags.remove"
+  remove-others: "kingdomnametags.remove.others"
+  preview: "kingdomnametags.preview"
+  toggle: "kingdomnametags.toggle"
+  give: "kingdomnametags.give"
+  clear: "kingdomnametags.clear"
+  admin: "kingdomnametags.admin"
+
+gui:
+  main: "kingdomnametags.use"
+  nametags: "kingdomnametags.use"
+  ranks: "kingdomnametags.use"
+  animations: "kingdomnametags.use"
+  preview: "kingdomnametags.preview"
+  settings: "kingdomnametags.toggle"
+  admin: "kingdomnametags.admin"
+
+wildcards:
+  all-nametags: "kingdomnametags.nametag.*"
+  all-animations: "kingdomnametags.animation.*"

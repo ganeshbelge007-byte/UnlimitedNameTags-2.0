@@ -1,0 +1,93 @@
+# ==============================================================================
+# KingdomNameTags - Below-Name Displays (displays.yml)
+# ==============================================================================
+# Independently enable or disable any below-name stat display.
+# In HYBRID or DISPLAY render modes, enabled lines stack cleanly under the
+# player's floating nametag. In TEAM mode, the primary scoreboard BELOW_NAME
+# objective is used (controlled by scoreboard-objective below).
+# ==============================================================================
+
+enabled: true
+
+# Refresh interval for below-name lines in ticks (20 = 1 second).
+refresh-interval-ticks: 20
+
+# Scoreboard BELOW_NAME objective used when render-mode is TEAM or fallback.
+scoreboard-objective:
+  enabled: true
+  # Display type: HEALTH, PING, LEVEL, KILLS, DEATHS, BALANCE, EXPERIENCE
+  type: "HEALTH"
+  format: "<#ef4444>❤</#ef4444>"
+
+# Individual TextDisplay below-name lines (rendered in order, top to bottom).
+items:
+  health:
+    enabled: true
+    type: "HEALTH"
+    format: "<#ef4444>❤ %health%</#ef4444> <dark_gray>|</dark_gray> <#38bdf8>%ping%ms</#38bdf8>"
+    permission: ""
+    worlds: []
+
+  kills:
+    enabled: false
+    type: "KILLS"
+    format: "<#f59e0b>⚔ %kills% Kills</#f59e0b>"
+    permission: ""
+    worlds: []
+
+  deaths:
+    enabled: false
+    type: "DEATHS"
+    format: "<#94a3b8>☠ %deaths% Deaths</#94a3b8>"
+    permission: ""
+    worlds: []
+
+  balance:
+    enabled: true
+    type: "BALANCE"
+    format: "<#34d399>$%balance%</#34d399>"
+    permission: ""
+    worlds: []
+
+  ping:
+    enabled: false
+    type: "PING"
+    format: "<#38bdf8>%ping% ms</#38bdf8>"
+    permission: ""
+    worlds: []
+
+  level:
+    enabled: false
+    type: "LEVEL"
+    format: "<#a3e635>LVL %level%</#a3e635>"
+    permission: ""
+    worlds: []
+
+  experience:
+    enabled: false
+    type: "EXPERIENCE"
+    format: "<#84cc16>%experience% XP</#84cc16>"
+    permission: ""
+    worlds: []
+
+  playtime:
+    enabled: false
+    type: "PLAYTIME"
+    format: "<#cbd5e1>⏱ %playtime%</#cbd5e1>"
+    permission: ""
+    worlds: []
+
+  team:
+    enabled: false
+    type: "TEAM"
+    format: "<#fbbf24>Team: %team%</#fbbf24>"
+    permission: ""
+    worlds: []
+
+  custom_papi:
+    enabled: false
+    type: "CUSTOM"
+    # Example custom PlaceholderAPI display (requires PlaceholderAPI installed).
+    format: "<#c084fc>%vault_prefix%</#c084fc>"
+    permission: ""
+    worlds: []

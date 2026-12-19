@@ -1,0 +1,203 @@
+# ==============================================================================
+# KingdomNameTags - Nametags Definition (nametags.yml)
+# ==============================================================================
+# Define unlimited custom nametags here.
+# Selection priority: higher number wins (100 beats 50).
+# Scope types: DEFAULT, PERMISSION, RANK, PLAYER
+#
+# Supported placeholders inside prefix / suffix / format / extra-lines:
+#   %player%, %displayname%, %world%, %health%, %ping%, %level%, %kills%,
+#   %deaths%, %balance%, %playtime%, %team%, plus any PlaceholderAPI placeholder.
+# ==============================================================================
+
+nametags:
+  owner:
+    display-name: "<gradient:#ef4444:#f59e0b><bold>Owner</bold></gradient>"
+    scope: "RANK"
+    rank: "owner"
+    permission: "kingdomnametags.nametag.owner"
+    priority: 100
+    prefix: "<gradient:#ef4444:#f59e0b><bold>OWNER</bold></gradient> <dark_gray>|</dark_gray> "
+    suffix: " <gradient:#f59e0b:#fde047>★</gradient>"
+    name-color: "<#fef3c7>"
+    prefix-animation: "royal_fire"
+    suffix-animation: "gold_pulse"
+    text-animation: ""
+    extra-lines:
+      - "<#94a3b8>Server Founder</#94a3b8>"
+    icon: "NETHER_STAR"
+    custom-model-data: 0
+    lore:
+      - "<gray>Highest authority rank tag.</gray>"
+      - "<gray>Priority:</gray> <white>100</white>"
+      - "<gray>Animation:</gray> <gold>Royal Fire</gold>"
+    use-luckperms-affix: false
+    team-sort-weight: "001"
+    font: ""
+    worlds: []
+
+  admin:
+    display-name: "<gradient:#dc2626:#fb7185><bold>Admin</bold></gradient>"
+    scope: "RANK"
+    rank: "admin"
+    permission: "kingdomnametags.nametag.admin"
+    priority: 90
+    prefix: "<#ef4444><bold>ADMIN</bold></#ef4444> <dark_gray>|</dark_gray> "
+    suffix: " <#fb7185>◆</#fb7185>"
+    name-color: "<#fee2e2>"
+    prefix-animation: ""
+    suffix-animation: "crimson_blink"
+    text-animation: ""
+    extra-lines: []
+    icon: "REDSTONE_BLOCK"
+    custom-model-data: 0
+    lore:
+      - "<gray>Administrative staff nametag.</gray>"
+      - "<gray>Priority:</gray> <white>90</white>"
+    use-luckperms-affix: false
+    team-sort-weight: "002"
+    font: ""
+    worlds: []
+
+  moderator:
+    display-name: "<gradient:#3b82f6:#06b6d4><bold>Moderator</bold></gradient>"
+    scope: "RANK"
+    rank: "mod"
+    permission: "kingdomnametags.nametag.mod"
+    priority: 75
+    prefix: "<gradient:#3b82f6:#22d3ee><bold>MOD</bold></gradient> <dark_gray>|</dark_gray> "
+    suffix: " <#38bdf8>◈</#38bdf8>"
+    name-color: "<#e0f2fe>"
+    prefix-animation: "ocean_wave"
+    suffix-animation: ""
+    text-animation: ""
+    extra-lines: []
+    icon: "DIAMOND_CHESTPLATE"
+    custom-model-data: 0
+    lore:
+      - "<gray>Community moderation team tag.</gray>"
+      - "<gray>Priority:</gray> <white>75</white>"
+    use-luckperms-affix: false
+    team-sort-weight: "003"
+    font: ""
+    worlds: []
+
+  mvp:
+    display-name: "<gradient:#10b981:#34d399><bold>Emerald MVP</bold></gradient>"
+    scope: "PERMISSION"
+    rank: "mvp"
+    permission: "kingdomnametags.nametag.mvp"
+    priority: 60
+    prefix: "<gradient:#10b981:#6ee7b7><bold>MVP</bold></gradient> <dark_gray>·</dark_gray> "
+    suffix: " <#34d399>✦</#34d399>"
+    name-color: "<#d1fae5>"
+    prefix-animation: "emerald_shift"
+    suffix-animation: ""
+    text-animation: ""
+    extra-lines: []
+    icon: "EMERALD"
+    custom-model-data: 0
+    lore:
+      - "<gray>Animated emerald gradient tag.</gray>"
+      - "<gray>Priority:</gray> <white>60</white>"
+      - "<gray>Animation:</gray> <green>Emerald Shift</green>"
+    use-luckperms-affix: false
+    team-sort-weight: "010"
+    font: ""
+    worlds: []
+
+  vip:
+    display-name: "<gradient:#f59e0b:#fbbf24><bold>Royal VIP</bold></gradient>"
+    scope: "PERMISSION"
+    rank: "vip"
+    permission: "kingdomnametags.nametag.vip"
+    priority: 40
+    prefix: "<#fbbf24><bold>VIP</bold></#fbbf24> <dark_gray>·</dark_gray> "
+    suffix: ""
+    name-color: "<#fef9c3>"
+    prefix-animation: "gold_pulse"
+    suffix-animation: ""
+    text-animation: ""
+    extra-lines: []
+    icon: "GOLD_INGOT"
+    custom-model-data: 0
+    lore:
+      - "<gray>Warm golden supporter nametag.</gray>"
+      - "<gray>Priority:</gray> <white>40</white>"
+    use-luckperms-affix: false
+    team-sort-weight: "020"
+    font: ""
+    worlds: []
+
+  rainbow_legend:
+    display-name: "<rainbow><bold>Legend</bold></rainbow>"
+    scope: "PERMISSION"
+    rank: ""
+    permission: "kingdomnametags.nametag.legend"
+    priority: 55
+    prefix: "<bold>LEGEND</bold> <dark_gray>»</dark_gray> "
+    suffix: " <yellow>✧</yellow>"
+    name-color: "<#f8fafc>"
+    prefix-animation: "spectrum_rainbow"
+    suffix-animation: ""
+    text-animation: ""
+    extra-lines:
+      - "<#cbd5e1>Seasonal Champion</#cbd5e1>"
+    icon: "DRAGON_EGG"
+    custom-model-data: 0
+    lore:
+      - "<gray>Animated rainbow spectrum preset.</gray>"
+      - "<gray>Priority:</gray> <white>55</white>"
+    use-luckperms-affix: false
+    team-sort-weight: "015"
+    font: ""
+    worlds: []
+
+  founder_example:
+    display-name: "<gradient:#a855f7:#ec4899>Founder Custom</gradient>"
+    scope: "PLAYER"
+    # Bind this tag directly to specific player names or UUIDs.
+    players:
+      - "Notch"
+    rank: ""
+    permission: "kingdomnametags.nametag.founder"
+    priority: 120
+    prefix: "<gradient:#a855f7:#ec4899><bold>FOUNDER</bold></gradient> "
+    suffix: " <#f472b6>♛</#f472b6>"
+    name-color: "<#fae8ff>"
+    prefix-animation: ""
+    suffix-animation: ""
+    text-animation: ""
+    extra-lines: []
+    icon: "AMETHYST_SHARD"
+    custom-model-data: 0
+    lore:
+      - "<gray>Example player-specific nametag.</gray>"
+      - "<gray>Priority:</gray> <white>120</white>"
+    use-luckperms-affix: false
+    team-sort-weight: "000"
+    font: ""
+    worlds: []
+
+  member:
+    display-name: "<#cbd5e1>Member</#cbd5e1>"
+    scope: "DEFAULT"
+    rank: "default"
+    permission: ""
+    priority: 1
+    prefix: "<#94a3b8>[Member]</#94a3b8> "
+    suffix: ""
+    name-color: "<#f1f5f9>"
+    prefix-animation: ""
+    suffix-animation: ""
+    text-animation: ""
+    extra-lines: []
+    icon: "NAME_TAG"
+    custom-model-data: 0
+    lore:
+      - "<gray>Default nametag assigned to all players.</gray>"
+      - "<gray>Priority:</gray> <white>1</white>"
+    use-luckperms-affix: false
+    team-sort-weight: "999"
+    font: ""
+    worlds: []

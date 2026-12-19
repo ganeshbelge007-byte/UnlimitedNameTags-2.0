@@ -1,0 +1,38 @@
+# ==============================================================================
+# KingdomNameTags - Plugin Integrations (integrations.yml)
+# ==============================================================================
+# All integrations are strictly optional. The plugin works completely standalone
+# without LuckPerms, PlaceholderAPI, or Vault installed.
+# ==============================================================================
+
+luckperms:
+  enabled: true
+  # Automatically refresh a player's nametag when their LuckPerms group changes.
+  listen-to-events: true
+  # Prefer LuckPerms prefix/suffix if a nametag entry sets use-luckperms-affix: true.
+  use-group-prefix-fallback: true
+  use-group-suffix-fallback: true
+  # How often (seconds) to check if LuckPerms group metadata changed when events are off.
+  sync-interval-seconds: 30
+
+placeholderapi:
+  enabled: true
+  # Register the %kingdomnametags_*% expansion automatically when PlaceholderAPI is present.
+  register-expansion: true
+  # Parse placeholders inside nametag prefixes, suffixes, below-name lines, and GUI lore.
+  parse-in-nametags: true
+  parse-in-displays: true
+  parse-in-gui: true
+
+vault:
+  enabled: true
+  # Used for %balance% display in below-name stats and nametag text.
+  format-decimals: 2
+  compact-format: true
+  currency-symbol: "$"
+
+scoreboard:
+  # Avoid removing teams owned by other scoreboard/TAB/clan plugins.
+  respect-existing-teams: true
+  # If another plugin already owns a BELOW_NAME objective, yield gracefully.
+  respect-existing-below-name: true

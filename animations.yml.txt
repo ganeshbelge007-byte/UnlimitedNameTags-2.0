@@ -1,0 +1,143 @@
+# ==============================================================================
+# KingdomNameTags - Animations Configuration (animations.yml)
+# ==============================================================================
+# Available animation styles:
+#   FRAMES          - Cycles through your custom 'frames' list exactly.
+#   GRADIENT_SHIFT  - Smoothly scrolls a MiniMessage gradient across the text.
+#   RAINBOW         - Cycles an animated rainbow spectrum across the text.
+#   WAVE            - Highlights a moving band of color from left to right.
+#   PULSE           - Smoothly breathes brightness between primary & secondary hex.
+#   TYPEWRITER      - Reveals the text character by character, holds, then loops.
+#   SCROLL          - Marquee-scrolls text inside a fixed window width.
+#   BLINK           - Alternates between two color frames.
+# ==============================================================================
+
+animations:
+  royal_fire:
+    display-name: "<gradient:#ef4444:#f59e0b>Royal Fire</gradient>"
+    style: "GRADIENT_SHIFT"
+    text: "OWNER"
+    colors:
+      - "#ef4444"
+      - "#f59e0b"
+      - "#fde047"
+    bold: true
+    speed-ticks: 3
+    permission: "kingdomnametags.animation.royal_fire"
+    icon: "BLAZE_POWDER"
+    lore:
+      - "<gray>Style:</gray> <white>Gradient Shift</white>"
+      - "<gray>Speed:</gray> <white>3 ticks</white>"
+    frames: []
+
+  emerald_shift:
+    display-name: "<gradient:#10b981:#34d399>Emerald Shift</gradient>"
+    style: "WAVE"
+    text: "MVP"
+    colors:
+      - "#059669"
+      - "#6ee7b7"
+    bold: true
+    speed-ticks: 3
+    permission: "kingdomnametags.animation.emerald_shift"
+    icon: "EMERALD"
+    lore:
+      - "<gray>Style:</gray> <white>Wave</white>"
+      - "<gray>Speed:</gray> <white>3 ticks</white>"
+    frames: []
+
+  ocean_wave:
+    display-name: "<gradient:#3b82f6:#22d3ee>Ocean Wave</gradient>"
+    style: "GRADIENT_SHIFT"
+    text: "MOD"
+    colors:
+      - "#2563eb"
+      - "#38bdf8"
+      - "#2dd4bf"
+    bold: true
+    speed-ticks: 4
+    permission: "kingdomnametags.animation.ocean_wave"
+    icon: "HEART_OF_THE_SEA"
+    lore:
+      - "<gray>Style:</gray> <white>Gradient Shift</white>"
+      - "<gray>Speed:</gray> <white>4 ticks</white>"
+    frames: []
+
+  gold_pulse:
+    display-name: "<#fbbf24>Gold Pulse</#fbbf24>"
+    style: "PULSE"
+    text: "VIP"
+    colors:
+      - "#b45309"
+      - "#fde047"
+    bold: true
+    speed-ticks: 4
+    permission: "kingdomnametags.animation.gold_pulse"
+    icon: "GOLD_NUGGET"
+    lore:
+      - "<gray>Style:</gray> <white>Pulse</white>"
+      - "<gray>Speed:</gray> <white>4 ticks</white>"
+    frames: []
+
+  spectrum_rainbow:
+    display-name: "<rainbow>Spectrum Rainbow</rainbow>"
+    style: "RAINBOW"
+    text: "LEGEND"
+    colors: []
+    bold: true
+    speed-ticks: 2
+    permission: "kingdomnametags.animation.rainbow"
+    icon: "PRISMARINE_CRYSTALS"
+    lore:
+      - "<gray>Style:</gray> <white>Rainbow</white>"
+      - "<gray>Speed:</gray> <white>2 ticks</white>"
+    frames: []
+
+  crimson_blink:
+    display-name: "<#ef4444>Crimson Blink</#ef4444>"
+    style: "BLINK"
+    text: "◆"
+    colors:
+      - "#ef4444"
+      - "#7f1d1d"
+    bold: false
+    speed-ticks: 10
+    permission: "kingdomnametags.animation.crimson_blink"
+    icon: "REDSTONE"
+    lore:
+      - "<gray>Style:</gray> <white>Blink</white>"
+      - "<gray>Speed:</gray> <white>10 ticks</white>"
+    frames: []
+
+  typewriter_kingdom:
+    display-name: "<#34d399>Typewriter Kingdom</#34d399>"
+    style: "TYPEWRITER"
+    text: "KINGDOM"
+    colors:
+      - "#34d399"
+    bold: true
+    speed-ticks: 5
+    permission: "kingdomnametags.animation.typewriter"
+    icon: "WRITABLE_BOOK"
+    lore:
+      - "<gray>Style:</gray> <white>Typewriter</white>"
+      - "<gray>Speed:</gray> <white>5 ticks</white>"
+    frames: []
+
+  crown_frames:
+    display-name: "<#fbbf24>Crown Frames</#fbbf24>"
+    style: "FRAMES"
+    text: ""
+    colors: []
+    bold: false
+    speed-ticks: 8
+    permission: "kingdomnametags.animation.crown_frames"
+    icon: "GOLDEN_HELMET"
+    lore:
+      - "<gray>Style:</gray> <white>Custom Frames</white>"
+      - "<gray>Speed:</gray> <white>8 ticks</white>"
+    frames:
+      - "<#fbbf24>[✦]</#fbbf24>"
+      - "<#f59e0b>[✧]</#f59e0b>"
+      - "<#fde047>[★]</#fde047>"
+      - "<#f59e0b>[✧]</#f59e0b>"

@@ -1,0 +1,82 @@
+name: KingdomNameTags
+version: '${project.version}'
+main: com.kingdom.nametags.KingdomNameTags
+api-version: '1.21'
+authors:
+  - KingdomDev
+description: Premium customizable nametags, animations, below-name displays, and inventory GUIs for Paper.
+website: https://github.com/your-username/KingdomNameTags
+softdepend:
+  - LuckPerms
+  - PlaceholderAPI
+  - Vault
+
+commands:
+  nametags:
+    description: Opens the KingdomNameTags main menu.
+    usage: /<command>
+    aliases:
+      - knt
+      - tagmenu
+      - nametagmenu
+  nametag:
+    description: Manages KingdomNameTags nametags, previews, toggles, and administration.
+    usage: /<command> <list|set|remove|preview|reload|give|clear|toggle|admin>
+    aliases:
+      - nt
+      - tag
+      - tags
+
+permissions:
+  kingdomnametags.use:
+    description: Allows opening the nametag GUI and using basic commands.
+    default: true
+  kingdomnametags.list:
+    description: Allows listing available nametags.
+    default: true
+  kingdomnametags.set:
+    description: Allows equipping unlocked nametags.
+    default: true
+  kingdomnametags.remove:
+    description: Allows removing your own active nametag.
+    default: true
+  kingdomnametags.preview:
+    description: Allows previewing nametags.
+    default: true
+  kingdomnametags.toggle:
+    description: Allows toggling nametag visibility.
+    default: true
+  kingdomnametags.admin:
+    description: Grants access to all KingdomNameTags administrative commands and menus.
+    default: op
+    children:
+      kingdomnametags.reload: true
+      kingdomnametags.give: true
+      kingdomnametags.clear: true
+      kingdomnametags.set.others: true
+      kingdomnametags.remove.others: true
+      kingdomnametags.debug: true
+      kingdomnametags.bypass.cooldown: true
+      kingdomnametags.nametag.*: true
+      kingdomnametags.animation.*: true
+  kingdomnametags.reload:
+    description: Allows reloading plugin configurations.
+    default: op
+  kingdomnametags.give:
+    description: Allows giving nametag unlock tokens to players.
+    default: op
+  kingdomnametags.clear:
+    description: Allows clearing a player's nametag settings.
+    default: op
+  kingdomnametags.set.others:
+    description: Allows setting nametags for other players.
+    default: op
+  kingdomnametags.remove.others:
+    description: Allows removing nametags from other players.
+    default: op
+  kingdomnametags.debug:
+    description: Allows toggling debug logging.
+    default: op
+  kingdomnametags.bypass.cooldown:
+    description: Bypasses command cooldowns.
+    default: op

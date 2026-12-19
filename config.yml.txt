@@ -1,0 +1,128 @@
+# ==============================================================================
+# KingdomNameTags - Main Configuration (config.yml)
+# ==============================================================================
+# Paper Server Compatibility: Designed for Paper 1.21.5+ (Java 21+).
+# All formatting supports MiniMessage (<gradient:...>, <rainbow>, <bold>, <#HEX>),
+# legacy color codes (&a, &#RRGGBB), and PlaceholderAPI placeholders when installed.
+# ==============================================================================
+
+config-version: 1
+
+general:
+  # Enable verbose debug logging to console for troubleshooting.
+  debug: false
+  # Language label stored in logs and admin info output.
+  locale: "en_US"
+  # Validate all YAML configuration files automatically on load/reload.
+  validate-on-load: true
+  # Check if a player's selected nametag is still permitted on join and world change.
+  verify-permissions-on-update: true
+  # Maximum custom player nametag length when admins/players override text.
+  max-custom-text-length: 64
+  # Maximum number of concurrent cached animation states per server.
+  max-animation-cache-size: 512
+
+nametags:
+  # Master toggle for the nametag system.
+  enabled: true
+  # Render mode:
+  #   TEAM          - Uses Scoreboard Teams (tab + standard nameplate, lowest overhead).
+  #   DISPLAY       - Uses Paper TextDisplay passenger entity (multi-line, unlimited length, RGB).
+  #   HYBRID        - Recommended. Uses Team for sorting/tab and TextDisplay for floating nametag.
+  render-mode: "HYBRID"
+  # Default nametag ID assigned when a player has no higher-priority or player-specific tag.
+  default-nametag: "member"
+  # Allow players to select nametags manually via GUI or /nametag set.
+  allow-player-selection: true
+  # Allow player-specific overrides to beat rank and permission priorities.
+  player-override-wins: true
+  # Hide nametags while a player is sneaking (recommended for PvP stealth).
+  hide-while-sneaking: true
+  # Hide nametags for vanished / invisible players.
+  hide-when-invisible: true
+  # Hide a player's own floating TextDisplay from their own camera.
+  hide-self-display: true
+  # Vertical offset (in blocks) for the primary floating TextDisplay nametag.
+  display-height-offset: 0.32
+  # Billboard constraint: CENTER, VERTICAL, HORIZONTAL, FIXED
+  billboard: "CENTER"
+  # View range multiplier for TextDisplay entities (1.0 = ~64 blocks).
+  view-range: 1.0
+  # Background color in #AARRGGBB hex format (00000000 = transparent).
+  background-color: "#40000000"
+  # Enable drop shadow on TextDisplay text.
+  text-shadow: true
+  # Allow seeing nametags through solid blocks.
+  see-through: false
+  # Avoid overwriting existing scoreboard teams owned by other plugins.
+  avoid-scoreboard-conflicts: true
+  # Prefix used for KingdomNameTags internal team names when sorting.
+  team-prefix: "knt_"
+  # Automatically assign nametags on join, respawn, and LuckPerms rank change.
+  auto-update: true
+  # Refresh interval in ticks (20 ticks = 1 second). Lower values increase CPU usage.
+  refresh-interval-ticks: 20
+  # Animation tick interval in ticks (2 ticks = 10 FPS smooth gradients).
+  animation-interval-ticks: 2
+  # Default duration in seconds for /nametag preview.
+  preview-duration-seconds: 10
+  # Also mirror nametag prefix/suffix to the Tab list.
+  apply-to-tablist: true
+  # Maximum custom nametags allowed to be loaded (0 = unlimited).
+  max-loaded-nametags: 0
+
+worlds:
+  # Mode: BLACKLIST (enabled everywhere except listed) or WHITELIST (only listed worlds).
+  mode: "BLACKLIST"
+  # Worlds affected by the mode above.
+  list:
+    - "disabled_example_world"
+  # Optional per-world overrides.
+  overrides:
+    world_nether:
+      enabled: true
+      below-name-enabled: true
+      render-mode: "HYBRID"
+      nametag-prefix-override: ""
+    world_the_end:
+      enabled: true
+      below-name-enabled: false
+      render-mode: "TEAM"
+      nametag-prefix-override: ""
+    pvp_arena:
+      enabled: true
+      below-name-enabled: true
+      render-mode: "HYBRID"
+      nametag-prefix-override: "<#ef4444>[PVP] </#ef4444>"
+
+commands:
+  # Extra runtime aliases registered dynamically in addition to plugin.yml aliases.
+  extra-aliases:
+    nametags:
+      - "kntgui"
+    nametag:
+      - "ktag"
+  # Command cooldowns in seconds. Set to 0 to disable.
+  cooldowns:
+    list: 2
+    set: 3
+    remove: 2
+    preview: 5
+    toggle: 1
+    gui: 1
+    admin: 0
+    reload: 0
+    give: 0
+    clear: 0
+  # Allow console execution for administrative commands.
+  allow-console-admin: true
+
+performance:
+  # Perform database reads/writes asynchronously off the main server thread.
+  async-storage: true
+  # Save dirty player records every X minutes (0 disables periodic autosave).
+  autosave-interval-minutes: 5
+  # Remove unused TextDisplay entities left behind after a crash on plugin startup.
+  cleanup-orphaned-displays: true
+  # Tag string stored inside TextDisplay PersistentDataContainer to identify plugin entities.
+  display-entity-tag: "kingdom_nametags_display"
